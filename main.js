@@ -3,9 +3,10 @@ import { createApp } from "vue";
 export const app = createApp({
   data() {
     return {
-      title: "Achat de café Nespresso",
+      action: "Achat de café",
+      brand: "Nespresso",
       description: "Le meilleur café pour vos pauses !",
-      image: "assets/images/colombia_tasse.png",
+      selectedImage: 0,
       stock: 2,
       onSale: true,
       details: [
@@ -75,8 +76,27 @@ export const app = createApp({
       this.stock += 1;
     },
 
-    updateImage(image) {
-      this.image = image;
+    updateSelectedImage(index) {
+      this.selectedImage = index;
+    },
+  },
+
+  computed: {
+    // Computed properties can be used like data properties but are calculated/computed, meaning their value depends on other data properties
+    title() {
+      return this.action + " " + this.brand;
+    },
+
+    image() {
+      return this.carouselImages[this.selectedImage].image;
+    },
+
+    isStockEmpty() {
+      return this.stock <= 0;
+    },
+
+    isCartEmpty() {
+      return this.cart <= 0;
     },
   },
 });

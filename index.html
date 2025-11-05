@@ -31,7 +31,7 @@
     <div id="app">
       <h1><a href="#">{{ title }}</a></h1>
       <p>{{ description }}</p>
-      <img height="200" v-bind:src="image" :class="[stock <= 0 ? 'soldOut' : '']" />
+      <img height="200" v-bind:src="image" :class="[isStockEmpty ? 'soldOut' : '']" />
 
       <div v-show="stock > 0">
         <h2>Stock</h2>
@@ -54,7 +54,7 @@
 
       <h2>Carousel d'images</h2>
       <div>
-        <span v-for="carouselImage in carouselImages" :key="carouselImage.id" @mouseover="updateImage(carouselImage.image)">
+        <span v-for="(carouselImage, index) in carouselImages" :key="carouselImage.id" @mouseover="updateSelectedImage(index)">
           <img height="50" alt="carouselImage.text" :src="carouselImage.image" />
         </span>
       </div>
@@ -74,11 +74,13 @@
       <div>
         <h2>Event handling</h2>
         <!-- <button v-on:click="cart += 1">Ajouter au panier</button> -->
-        <button @click="addToCart" :style="styles.roundButton" :disabled="stock <= 0" :class="{disabledButton: stock <= 0}">Ajouter au panier</button>
-        <button @click="removeFromCart" :style="styles.roundButton" :disabled="cart <= 0" :class="{disabledButton: cart <= 0}">
+        <button @click="addToCart" :style="styles.roundButton" :disabled="isStockEmpty" :class="{disabledButton: isStockEmpty}">
+          Ajouter au panier
+        </button>
+        <button @click="removeFromCart" :style="styles.roundButton" :disabled="isCartEmpty" :class="{disabledButton: isCartEmpty}">
           Retirer du panier
         </button>
-        <div :class="[cart > 0 ? 'cartFilled' : '']">Panier({{ cart }})</div>
+        <div :class="[!isStockEmpty ? 'cartFilled' : '']">Panier({{ cart }})</div>
       </div>
     </div>
 
