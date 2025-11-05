@@ -31,45 +31,9 @@
     <div id="app">
       <h1><a href="#">{{ title }}</a></h1>
       <p>{{ description }}</p>
-      <img height="200" v-bind:src="image" :class="[isStockEmpty ? 'soldOut' : '']" />
 
-      <div v-show="stock > 0">
-        <h2>Stock</h2>
-        <p v-if="stock > 10">Disponible</p>
-        <p v-else-if="stock <= 10">Peu de stock</p>
-      </div>
-
-      <div>
-        <h2>Promotion</h2>
-        <p v-if="onSale">En vente !</p>
-        <p v-else="onSale">Rupture de stock</p>
-      </div>
-
-      <div>
-        <h2>Liste d'arômes</h2>
-        <ul>
-          <li v-for="detail in details" :key="detail.id" :style="{ color: detail.color }">{{ detail.text }}</li>
-        </ul>
-      </div>
-
-      <h2>Carousel d'images</h2>
-      <div>
-        <span v-for="(carouselImage, index) in carouselImages" :key="carouselImage.id" @mouseover="updateSelectedImage(index)">
-          <img height="50" alt="carouselImage.text" :src="carouselImage.image" />
-        </span>
-      </div>
-
-      <h2>Liste de paquets</h2>
-      <table>
-        <tr>
-          <th>Quantité</th>
-          <th>Prix</th>
-        </tr>
-        <tr v-for="paquet in paquets" :key="paquet.id">
-          <td>{{ paquet.quantity }}</td>
-          <td>{{ paquet.price }} CHF</td>
-        </tr>
-      </table>
+      <product-display :premium="true"></product-display>
+      <product-display :premium="false"></product-display>
 
       <div>
         <h2>Event handling</h2>
