@@ -16,10 +16,71 @@
     <link rel="stylesheet" href="./assets/style.css" />
 
     <!--Importation de Vue-->
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <!--Point d'entrée de l'app Vue-->
     <h1 style="color: green">You are READY for the workshop ;)</h1>
+
+    <div id="app">
+      <h1><a href="#">{{ title }}</a></h1>
+      <p>{{ description }}</p>
+      <img height="200" v-bind:src="image" :class="[stock <= 0 ? 'soldOut' : '']" />
+
+      <div v-show="stock > 0">
+        <h2>Stock</h2>
+        <p v-if="stock > 10">Disponible</p>
+        <p v-else-if="stock <= 10">Peu de stock</p>
+      </div>
+
+      <div>
+        <h2>Promotion</h2>
+        <p v-if="onSale">En vente !</p>
+        <p v-else="onSale">Rupture de stock</p>
+      </div>
+
+      <div>
+        <h2>Liste d'arômes</h2>
+        <ul>
+          <li v-for="detail in details" :key="detail.id" :style="{ color: detail.color }">{{ detail.text }}</li>
+        </ul>
+      </div>
+
+      <h2>Carousel d'images</h2>
+      <div>
+        <span v-for="carouselImage in carouselImages" :key="carouselImage.id" @mouseover="updateImage(carouselImage.image)">
+          <img height="50" alt="carouselImage.text" :src="carouselImage.image" />
+        </span>
+      </div>
+
+      <h2>Liste de paquets</h2>
+      <table>
+        <tr>
+          <th>Quantité</th>
+          <th>Prix</th>
+        </tr>
+        <tr v-for="paquet in paquets" :key="paquet.id">
+          <td>{{ paquet.quantity }}</td>
+          <td>{{ paquet.price }} CHF</td>
+        </tr>
+      </table>
+
+      <div>
+        <h2>Event handling</h2>
+        <!-- <button v-on:click="cart += 1">Ajouter au panier</button> -->
+        <button @click="addToCart" :style="styles.roundButton" :disabled="stock <= 0" :class="{disabledButton: stock <= 0}">Ajouter au panier</button>
+        <button @click="removeFromCart" :style="styles.roundButton" :disabled="cart <= 0" :class="{disabledButton: cart <= 0}">
+          Retirer du panier
+        </button>
+        <div :class="[cart > 0 ? 'cartFilled' : '']">Panier({{ cart }})</div>
+      </div>
+    </div>
 
     <!--Bootstrap-->
     <script
@@ -34,6 +95,11 @@
     ></script>
 
     <!--Notre JS contenant notre app Vue-->
-    <script src="./main.js"></script>
+    <script src="./main.js" type="module"></script>
+    <script type="module">
+      import { app } from "./main.js";
+      const mountedApp = app.mount("#app");
+      // mountedApp.title = "Ceci est un titre différent";
+    </script>
   </body>
 </html>
