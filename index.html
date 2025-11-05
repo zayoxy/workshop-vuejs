@@ -64,6 +64,7 @@
     <script src="./main.js" type="module"></script>
     <script type="module">
       import { app } from "./main.js";
+      import "./components/ProductDisplay.js"; // Import component BEFORE mounting
       const mountedApp = app.mount("#app");
       // mountedApp.title = "Ceci est un titre différent";
     </script>
